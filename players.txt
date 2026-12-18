@@ -1,0 +1,146 @@
+#Manchester City
+Donnarumma,ITA,27,G,89,R
+Rulli,ARG,34,G,80
+Bettinelli,ENG,34,G,68
+Rúben Dias,POR,29,D,87
+Guéhi,ENG,26,D,85
+Gvardiol,CRO,24,D,85,L
+Aït-Nouri,ALG,25,D,82,L
+Khusanov,UZB,22,D,80
+Matheus Nunes,POR,28,D,80
+Rico Lewis,ENG,22,D,79
+Vitor Reis,BRA,20,D,76
+Enzo Fernández,ARG,25,M,86
+Elliot Anderson,ENG,24,M,85
+Foden,ENG,26,M,86,L
+Cherki,FRA,23,M,85
+Kovačić,CRO,32,M,82
+O'Reilly,ENG,21,M,82,L
+Haaland,NOR,26,F,92,L
+Semenyo,GHA,26,F,85
+Doku,BEL,24,F,84
+Ndiaye,SEN,26,F,83
+Allan,BRA,22,F,76
+#Manchester United
+Lammens,BEL,24,G,81
+Darlow,WAL,36,G,74
+Heaton,ENG,40,G,66
+Dalot,POR,27,D,81
+Maguire,ENG,33,D,81
+Lisandro Martínez,ARG,28,D,83,L
+de Ligt,NED,27,D,83
+Yoro,FRA,21,D,81
+Shaw,ENG,31,D,80,L
+Mazraoui,MAR,29,D,80
+Dorgu,DEN,22,D,78,L
+Heaven,ENG,20,D,74,L
+Bruno Fernandes,POR,32,M,88
+Mainoo,ENG,21,M,82
+Tielemans,BEL,29,M,83
+Baleba,CMR,22,M,81,L
+Andrey Santos,BRA,22,M,79
+Mount,ENG,27,M,78
+Šeško,SVN,23,F,82
+Cunha,BRA,27,F,84
+Mbeumo,CMR,27,F,85,L
+Amad,CIV,24,F,81,L
+Rashford,ENG,29,F,81
+Zirkzee,NED,25,F,76
+#Arsenal
+Raya,ESP,31,G,87
+Kepa,ESP,32,G,80
+Meslier,FRA,26,G,76,L
+Saliba,FRA,25,D,88
+Gabriel,BRA,28,D,88,L
+Timber,NED,25,D,85
+Calafiori,ITA,24,D,83,L
+Hincapié,ECU,24,D,83,L
+White,ENG,29,D,82
+Konsa,ENG,29,D,83
+Mosquera,ESP,22,D,78
+Rice,ENG,27,M,89
+Ødegaard,NOR,27,M,87,L
+Zubimendi,ESP,27,M,85
+Bruno Guimarães,BRA,29,M,86
+Eze,ENG,28,M,85
+Merino,ESP,30,M,82,L
+Lewis-Skelly,ENG,20,D,80,L
+Saka,ENG,25,F,89,L
+Gyökeres,SWE,28,F,85
+Havertz,GER,27,F,83,L
+Madueke,ENG,24,F,81,L
+Tzolis,GRE,24,F,80
+Dowman,ENG,16,F,74,L
+#Chelsea
+Sánchez,ESP,29,G,81
+Penders,BEL,21,G,75
+Slonina,USA,22,G,70
+Reece James,ENG,27,D,84
+Gusto,FRA,23,D,80
+Colwill,ENG,23,D,83,L
+Lacroix,FRA,26,D,82
+Fofana,FRA,26,D,79
+Hato,NED,20,D,79,L
+Chavarría,ESP,28,D,78,L
+Palestra,ITA,21,D,80
+Caicedo,ECU,25,M,87
+Palmer,ENG,24,M,87,L
+Rogers,ENG,24,M,84
+Barco,ARG,22,M,80,L
+Lavia,BEL,22,M,78
+Henderson,ENG,36,M,75
+João Pedro,BRA,25,F,85
+Estêvão,BRA,19,F,82,L
+Pedro Neto,POR,26,F,83,L
+Delap,ENG,23,F,78
+Welbeck,ENG,36,F,77
+Gittens,ENG,22,F,78
+Emegha,NED,23,F,77
+#Liverpool
+Alisson,BRA,34,G,87
+Mamardashvili,GEO,26,G,82
+Woodman,ENG,29,G,69
+van Dijk,NED,35,D,87
+Jacquet,FRA,21,D,81
+Araújo,URU,27,D,83
+Kerkez,HUN,23,D,81,L
+Frimpong,NED,26,D,82
+Gomez,ENG,29,D,77
+Tsimikas,GRE,30,D,76,L
+Bradley,NIR,23,D,79
+Wirtz,GER,23,M,87
+Szoboszlai,HUN,26,M,86
+Mac Allister,ARG,27,M,85
+Gravenberch,NED,24,M,85
+Nyoni,ENG,19,M,74
+Endo,JPN,33,M,74
+Isak,SWE,27,F,87
+Barcola,FRA,24,F,85
+Gakpo,NED,27,F,83
+Ekitike,FRA,24,F,84
+Muñoz,ESP,23,F,80
+Ngumoha,ENG,18,F,78
+Chiesa,ITA,29,F,77
+#Tottenham Hotspur
+Kinský,CZE,23,G,79
+Dúbravka,SVK,37,G,76
+Austin,ENG,27,G,68,L
+van de Ven,NED,25,D,85,L
+van Hecke,NED,26,D,82
+Senesi,ARG,29,D,82,L
+Porro,ESP,27,D,83
+Robertson,SCO,32,D,80,L
+Udogie,ITA,24,D,81,L
+Tonali,ITA,26,M,86
+Xavi Simons,NED,23,M,83
+Maddison,ENG,30,M,83
+Gallagher,ENG,26,M,81
+Mateus Fernandes,POR,22,M,81
+Gray,ENG,20,M,78
+Bergvall,SWE,20,M,79
+Bentancur,URU,29,M,80
+Kulusevski,SWE,26,M,82,L
+Marmoush,EGY,27,F,83
+Kudus,GHA,26,F,83,L
+Sávio,BRA,22,F,80,L
+Tel,FRA,21,F,78

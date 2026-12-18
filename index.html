@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Touchline Manager (C++)</title>
+<style>
+:root{color-scheme:dark}body{margin:auto;max-width:1000px;padding:12px;background:#0e1a14;color:#e8f1ec;font:14px system-ui,sans-serif}
+h1,h2{font-family:Impact,sans-serif;font-weight:400}button,select{font:inherit;padding:7px;margin:3px;border-radius:6px;border:1px solid #3d5c4c;background:#172820;color:inherit;cursor:pointer}
+.go{background:#1f6f4a}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.card{background:#172820;border-radius:8px;padding:10px}
+.pitch{position:relative;height:430px;background:repeating-linear-gradient(#236b42 0 43px,#27754a 43px 86px);border-radius:8px}
+.pl{position:absolute;transform:translate(-50%,-50%);width:74px;margin:0;font-size:11px;background:#000a}.sel{outline:3px solid #ffd23f}.score{font:44px Impact,sans-serif}td{padding:2px 14px;text-align:center}
+</style><main id="app">Loading the C++ engine…</main>
+<script>
+"use strict";
+const app=document.getElementById("app");let S,sel=null,info=null,timer=null,speed=600,a=0,b=2;
+const call=c=>S=JSON.parse(Module.ccall("api","string",["string"],[c]));
+const btn=(t,f,c="")=>`<button class="${c}" onclick="${f}">${t}</button>`;
+const options=(list,v)=>list.map((n,i)=>`<option value="${i}" ${i===v?"selected":""}>${n}</option>`).join("");
+const stop=()=>{clearInterval(timer);timer=null};
+function send(c){call(c);draw()}
+function menu(){stop();let h=[];try{h=JSON.parse(localStorage.getItem("tm-cpp"))||[]}catch(e){}
+ app.innerHTML=`<h1>Touchline Manager</h1><p>Your club <select onchange="a=+this.value">${options(S.clubs,a)}</select> Opponent <select onchange="b=+this.value">${options(S.clubs,b)}</select></p>${btn("Start new match","begin()","go")}<h2>Match history</h2>${h.join("<br>")||"No matches yet."}`}
+function begin(){if(a===b)return alert("Choose two different clubs.");sel=info=null;send(`new ${a} ${b}`)}
+function pick(i){if(sel===null){sel=info=i}else{if(sel!==i)call(`swap ${sel} ${i}`);sel=null;info=i}manage()}
+const card=(p,i)=>`${p.cap?"© ":""}${p.name}<br>${p.pos} ${p.ovr} ${p.fit}%${p.off?" OFF":""}`;
+function pitch(t){const rows=t.formation.split("-").map(Number),pos=[[50,91]];
+ rows.forEach((n,r)=>{for(let j=0;j<n;j++)pos.push([(j+.5)*100/n,75-r*63/(rows.length-1)])});
+ return`<div class="pitch">${pos.map(([x,y],i)=>`<button class="pl ${sel===i?"sel":""}" style="left:${x}%;top:${y}%" onclick="pick(${i})">${card(t.squad[i],i)}</button>`).join("")}</div>`}
+function table(){const[x,y]=S.stats,total=x[1]+y[1]||1;
+ return`<table>${["Goals","Possession %","Shots","On target","Pass accuracy %","Corners","Fouls","Yellow","Red"].map((n,i)=>`<tr><td>${i===1?Math.round(x[1]*100/total):x[i]}</td><td>${n}</td><td>${i===1?Math.round(y[1]*100/total):y[i]}</td></tr>`).join("")}</table>`}
+const head=()=>`<h2>${S.teams[0].name} <span class="score">${S.stats[0][0]} – ${S.stats[1][0]}</span> ${S.teams[1].name} (${S.clock}′)</h2>`;
+function manage(){stop();const t=S.teams[0],o=S.teams[1],p=info===null?null:t.squad[info];
+ app.innerHTML=`${S.phase?head()+`<div class="card">${table()}${S.phase===2?"Ratings: "+t.squad.slice(0,11).map(p=>p.name+" "+p.rating.toFixed(1)).join(", "):""}</div>`:`<h2>${t.name} (${t.rating}) v ${o.name} (${o.rating})</h2><p>Opponent ${o.formation}: ${o.squad.slice(0,11).map(p=>p.name+" "+p.ovr).join(", ")}. Bench: ${o.squad.slice(11,20).map(p=>p.name).join(", ")}</p>`}
+ <p>Tap two players to swap them. ${S.phase?`Substitutions ${S.subs}/5.`:""} <b>${S.note}</b></p><div class="cols"><div><select onchange="call('formation '+this.value);manage()">${options(S.formations,S.formations.indexOf(t.formation))}</select>${pitch(t)}
+ <h2>Substitutes and reserves</h2>${t.squad.slice(11).map((p,k)=>btn((k>8?"(res) ":"")+card(p),`pick(${k+11})`,sel===k+11?"sel":"")).join("")}</div>
+ <div class="card">${S.settings.map(([n,l],k)=>`<div>${n} <select onchange="call('tactic ${k} '+this.value)">${options(l,t.tactics[k])}</select></div>`).join("")}
+ ${p?`<pre style="white-space:pre-wrap">${p.profile}\nInstruction: ${p.instr}</pre><select onchange="send('instr ${info} '+this.value)">${options(["Default","Stay back","Join attack","Overlap","Cut inside","Stay wide","Get forward","Hold position"],-1).replace(/^/,"<option>Change instruction</option>")}</select>${btn("Make captain",`send('captain ${info}')`)}`:""}</div></div>
+ ${S.phase===0?btn("Start match","send('kickoff')","go")+btn("Back","menu()"):btn(S.phase===2?"Continue second half":"Resume match","resume()","go")}`}
+function live(){app.innerHTML=`${head()}${btn(timer?"Pause":"Play",timer?"stop();live()":"resume()","go")}${[["Normal",600],["Fast",250],["Very fast",70]].map(([n,v])=>btn(n,`speed=${v};if(timer)resume();else live()`,speed===v?"go":"")).join("")}${btn("Make changes","manage()")}
+ <div class="cols"><div class="card">${S.events.slice(-10).reverse().join("<br>")}</div><div class="card">${table()}${S.teams[0].squad.slice(0,11).map(p=>p.name+" "+p.fit+"%").join(", ")}</div></div>`}
+function resume(){stop();if(S.phase===2)call("second");sel=null;timer=setInterval(step,speed);live()}
+function step(){call("tick");if(S.phase===2)return manage();if(S.phase===4){stop();return draw()}live()}
+function results(){const played=S.teams.map(t=>t.squad.filter((p,i)=>i<11||p.off)),best=played.flat().reduce((m,p)=>p.rating>m.rating?p:m);
+ try{const h=JSON.parse(localStorage.getItem("tm-cpp"))||[];h.unshift(`${S.teams[0].name} ${S.stats[0][0]}–${S.stats[1][0]} ${S.teams[1].name}`);localStorage.setItem("tm-cpp",JSON.stringify(h.slice(0,20)))}catch(e){}
+ app.innerHTML=`${head()}<p><b>Player of the match: ${best.name} (${best.rating.toFixed(1)})</b></p><p>${S.scorers.join("<br>")||"No goals."}</p><div class="cols"><div class="card">${table()}<p>${S.stats[0][2]<S.stats[1][2]?"They created more chances than you.":"You matched or beat their chance creation."}</p></div>${played.map((l,k)=>`<div class="card"><b>${S.teams[k].name}</b><br>${l.map(p=>p.name+" "+p.rating.toFixed(1)).join("<br>")}</div>`).join("")}</div><h2>Timeline</h2>${S.events.join("<br>")}<p>${btn("Rematch","sel=info=null;send('rematch')","go")}${btn("Change teams / main menu","menu()")}</p>`}
+function draw(){S.phase===4?results():S.phase===0?manage():S.phase===2?manage():live()}
+var Module={onRuntimeInitialized(){call("state");menu()}};
+</script><script src="game.js"></script>
