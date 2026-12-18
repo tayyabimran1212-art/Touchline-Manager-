@@ -10,7 +10,7 @@ jobs:
       - uses: mymindstorm/setup-emsdk@v14
       - run: |
           mkdir site
-          emcc web.cpp -std=c++17 -O2 -fexceptions --embed-file players.txt -sEXPORTED_FUNCTIONS=_api -sEXPORTED_RUNTIME_METHODS=ccall -o site/game.js
+          em++ web.cpp -std=c++17 -O2 -fexceptions --embed-file players.txt -sEXPORTED_FUNCTIONS=_api -sEXPORTED_RUNTIME_METHODS=ccall -o site/game.js
           cp index.html site/
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
